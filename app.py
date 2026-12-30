@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request, session, redirect, url_for
 import random
+import os
+import secrets
 
 app = Flask(__name__)
-app.secret_key = 'mnu_ai_engineering_2026_key'
+app.secret_key = os.environ.get('SECRET_KEY', secrets.token_hex(32))
 
 
 def get_feedback_message(attempts):
@@ -102,10 +104,13 @@ def index():
 
 @app.route('/reset')
 def reset():
-    """Reset the game"""
+    """Reset the game while preserving best_score"""
+    best_score = session.get('best_score')
     session.clear()
+    session['best_score'] = best_score
     return redirect(url_for('index'))
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '0') == '1')
+
