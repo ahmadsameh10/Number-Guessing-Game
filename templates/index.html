@@ -15,7 +15,7 @@
 
         <div class="stats">
             <div class="stat-box">المحاولات: <span>{{ attempts }}</span></div>
-            <div class="stat-box best">أفضل اسكور🥇: <span>{{ best_score if best_score != None else '-' }}</span></div>
+           <div class="stat-box best">أفضل اسكور🥇: <span>{{ best_score if best_score is not none else '-' }}</span></div>
         </div>
 
         {% if message %}
@@ -29,7 +29,7 @@
             </div>
         {% else %}
             <form method="POST" action="{{ url_for('index') }}">
-                <input type="number" name="guess" min="0" max="100" placeholder="تخمينك..." required autofocus>
+                <input type="number" name="guess" min="1" max="100" placeholder="تخمينك..." required autofocus>
                 <button type="submit" class="btn">خــمــن 🎯</button>
             </form>
         {% endif %}
