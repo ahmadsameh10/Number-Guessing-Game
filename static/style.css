@@ -68,8 +68,6 @@ input:focus { box-shadow: 0 0 10px #e94560; }
 .win { background: #2ecc71; }
 .low { background: #3498db; }
 .high { background: #e67e22; }
-
-/* الاقتراح الرابع: انيميشن الاهتزاز عند الخطأ */
 .error { background: #e74c3c; animation: shake 0.4s; }
 
 @keyframes shake {
